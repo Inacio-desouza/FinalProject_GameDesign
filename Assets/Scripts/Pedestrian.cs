@@ -6,16 +6,17 @@ public class Pedestrian : MonoBehaviour
     public GameObject poseA;            // left foot model
     public GameObject poseB;            // right foot model
 
-    public float walkSpeed = 1.2f;      // along the sidewalk
+    public Vector2 walkSpeedRange = new Vector2(0.8f, 1.6f); // each person walks a little different
     public float crossSpeed = 3f;       // running across the road
     public float turnSpeed = 270f;      // degrees per second, lower = slower turn
     public float stepTime = 0.25f;      // seconds per step while walking
-    public float crossChance = 0.5f;    // chance this person crosses at all
+    public float crossChance = 0.3f;    // chance this person crosses at all
     public float sidewalkX = 4f;        // where the sidewalks are
     public Vector2 crossDistance = new Vector2(8f, 20f); // how far ahead of the bike they decide to cross
 
     Scroller scroller;
     BikeController bike;
+    float walkSpeed;
     int walkDir;            // 1 = walking away from camera, -1 = toward it
     bool willCross;
     float crossAt;
@@ -23,29 +24,38 @@ public class Pedestrian : MonoBehaviour
     float targetX;
     float stepTimer;
     bool showA = true;
-    float yaw;              // which way he's facing
+    float yaw;              // which way they're facing
 
-    void Start()
+    // runs every time this person is spawned or reused from the pool
+    void OnEnable()
     {
         scroller = GetComponent<Scroller>();
         bike = FindFirstObjectByType<BikeController>();
 
-        // walk either direction along the sidewalk
+        // random speed and direction along the sidewalk
+        walkSpeed = Random.Range(walkSpeedRange.x, walkSpeedRange.y);
         walkDir = Random.value < 0.5f ? 1 : -1;
         scroller.ownSpeed = walkSpeed * walkDir;
         yaw = walkDir > 0 ? 0f : 180f;
         transform.rotation = Quaternion.Euler(0, yaw, 0);
 
-        // decide now whether and when he'll cross
+        // start mid-step so people aren't all stepping in sync
+        stepTimer = Random.Range(0f, stepTime);
+        showA = Random.value < 0.5f;
+        poseA.SetActive(showA);
+        poseB.SetActive(!showA);
+
+        // decide now whether and when they'll cross
+        crossing = false;
         willCross = Random.value < crossChance;
         crossAt = Random.Range(crossDistance.x, crossDistance.y);
     }
 
     void Update()
     {
-        if (bike.dead || !bike.started) return;
+        if (!bike || bike.dead || !bike.started) return;
 
-        // turn smoothly toward the direction he's going
+        // turn smoothly toward the direction they're going
         Quaternion target = Quaternion.Euler(0, yaw, 0);
         transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * Time.deltaTime);
         bool facingRightWay = Quaternion.Angle(transform.rotation, target) < 5f;
@@ -72,7 +82,7 @@ public class Pedestrian : MonoBehaviour
             yaw = side > 0 ? -90f : 90f;   // face across the road
         }
 
-        // only run across once he's done turning to face the road
+        // only run across once they're done turning to face the road
         if (crossing && facingRightWay)
         {
             Vector3 pos = transform.position;

@@ -64,7 +64,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pedestrian
   poseA: {fileID: 4643336931875686384}
   poseB: {fileID: 2782798303366295518}
-  walkSpeed: 1.2
+  walkSpeedRange: {x: 0.8, y: 1.6}
   crossSpeed: 1
   turnSpeed: 270
   stepTime: 0.25

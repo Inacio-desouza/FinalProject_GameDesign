@@ -33,6 +33,8 @@ public class BikeController : MonoBehaviour
     public bool dead;
     public float distance;             // score
 
+    public bool introPlaying;
+
     float holdTime;                    // how long the skid has been held
     int skidSide;                      // -1 = left, 1 = right, 0 = not skidding
     string deathReason;

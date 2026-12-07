@@ -18,7 +18,7 @@ public class RiderAnimator : MonoBehaviour
 
     void Update()
     {
-        if (bike.dead || !bike.started) return;
+        if (bike.dead || (!bike.started && !bike.introPlaying)) return;
 
         // fixed gear: legs turn with the wheels and lock up when you skid
         if (!bike.skidding)

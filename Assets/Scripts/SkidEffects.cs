@@ -26,7 +26,7 @@ public class SkidEffects : MonoBehaviour
                 distanceSinceMark = 0f;
                 Vector3 pos = new Vector3(backWheel.position.x, 0.015f, backWheel.position.z);
                 Quaternion angle = Quaternion.Euler(0, transform.eulerAngles.y, 0); // angled with the skid swing
-                Instantiate(skidMarkPrefab, pos, angle);
+                ObjectPool.Get(skidMarkPrefab, pos, angle);
             }
         }
         else

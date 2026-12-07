@@ -18,8 +18,8 @@ public class TitleScreen : MonoBehaviour
     void Update()
     {
         // only show the title until the run starts
-        titlePanel.SetActive(!bike.started);
-        if (bike.started) return;
+        titlePanel.SetActive(!bike.started && !bike.introPlaying);
+        if (bike.started || bike.introPlaying) return;
 
         // blink the tap prompt
         tapText.alpha = 0.4f + 0.6f * Mathf.PingPong(Time.time * 1.5f, 1f);

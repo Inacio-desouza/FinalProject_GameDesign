@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// A car that pulls out of a side street, drives across, and turns onto the road
 public class TurningCar : MonoBehaviour
 {
     public float targetX;           // lane it's turning into

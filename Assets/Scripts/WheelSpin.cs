@@ -11,7 +11,7 @@ public class WheelSpin : MonoBehaviour
 
     void Update()
     {
-        if (bike.dead || !bike.started) return;
+        if (bike.dead || (!bike.started && !bike.introPlaying)) return;
 
         // turn just enough each frame to roll at the bike's speed
         float degrees = bike.speed / wheelRadius * Mathf.Rad2Deg * Time.deltaTime * direction;

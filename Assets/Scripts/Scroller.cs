@@ -19,7 +19,7 @@ public class Scroller : MonoBehaviour
         // move toward camera, slower if it's driving forward
         transform.position += Vector3.back * (bike.scrollSpeed - ownSpeed) * Time.deltaTime;
 
-        // destroy off screen
-        if (transform.position.z < destroyZ) Destroy(gameObject);
+        // off screen: park it in the pool instead of destroying it
+        if (transform.position.z < destroyZ) ObjectPool.Release(gameObject);
     }
 }

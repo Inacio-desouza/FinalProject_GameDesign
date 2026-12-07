@@ -6,30 +6,31 @@ public class SoundManager : MonoBehaviour
 
     public BikeController bike;
 
-
+    [Header("Clips")]
     public AudioClip chainLoop;
     public AudioClip skid;
     public AudioClip ambience;
     public AudioClip crash;
-    public AudioClip spinOut;
+    public AudioClip spinOut;      // optional, uses crash if empty
     public AudioClip honk;
-    public AudioClip pedal;
-    public AudioClip music;
+    public AudioClip pedal;        // optional
+    public AudioClip music;        // title screen music
 
-
+    [Header("Volumes")]
     public float chainVolume = 0.5f;
     public float skidVolume = 0.7f;
     public float ambienceVolume = 0.3f;
     public float sfxVolume = 1f;
     public float honkVolume = 0.6f;
     public float musicVolume = 0.4f;
+    public float musicFadeSpeed = 1f;  // how fast the music fades out when you start, higher = faster
 
-
+    [Header("Pitch")]
     public float minPitch = 0.8f;   // chain at a standstill
     public float maxPitch = 1.8f;   // chain right before spinning out
     public float skidPitch = 1f;    // lower this if the skid sounds too high
 
-
+    [Header("Random city honks")]
     public float minHonkWait = 6f;
     public float maxHonkWait = 15f;
 
@@ -50,7 +51,9 @@ public class SoundManager : MonoBehaviour
         // loops start silent and fade in when needed
         chainSource = MakeSource(chainLoop, true, 0f);
         ambienceSource = MakeSource(ambience, true, 0f);
-        musicSource = MakeSource(music, true, 0f);
+
+        // music starts at full volume on the title screen
+        musicSource = MakeSource(music, true, musicVolume);
 
         // one-shot sources need full volume, or one-shots play silently
         skidSource = MakeSource(null, false, 1f);
@@ -73,9 +76,13 @@ public class SoundManager : MonoBehaviour
 
     void Update()
     {
-        // music and city sounds play the whole time, title screen included
-        musicSource.volume = musicVolume;
+        // city sounds play the whole time
         ambienceSource.volume = ambienceVolume;
+
+        // music only on the title screen
+        float musicTarget = bike.started ? 0f : musicVolume;
+        musicSource.volume = Mathf.MoveTowards(musicSource.volume, musicTarget, musicFadeSpeed * Time.deltaTime);
+        if (musicSource.volume <= 0f && musicSource.isPlaying) musicSource.Stop();
 
         bool riding = bike.started && !bike.dead;
 
