@@ -87,7 +87,7 @@ public class BikeInput : MonoBehaviour
             if (kb.downArrowKey.isPressed) skid = true;
         }
 
-        // mobile: swipe left/right for lanes, swipe up to pedal, hold still to skid
+        // mobile
         if (tapped)
         {
             touchStart = fingerPos;

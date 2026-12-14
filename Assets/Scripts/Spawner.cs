@@ -157,6 +157,7 @@ public class Spawner : MonoBehaviour
             box.size = new Vector3(b.size.x / s.x, b.size.y / s.y, b.size.z / s.z);
         }
 
+
         // move it so its center sits on pos and its bottom sits on the ground
         Vector3 offset = new Vector3(-b.center.x, -b.min.y, -b.center.z);
         car.transform.rotation = rot;
